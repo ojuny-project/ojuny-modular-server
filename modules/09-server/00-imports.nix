@@ -1,8 +1,9 @@
-{ self, ... }:
+{ self, inputs, ... }:
 
 {
   flake.modules.nixos.host-imports = {
     imports = [
+      inputs.nix-cve.nixosModules.default
       self.modules.nixos.system-configuration
       self.modules.nixos.system-networking
       self.modules.nixos.system-firewall

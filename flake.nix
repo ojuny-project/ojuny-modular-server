@@ -26,6 +26,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    nix-cve = {
+      url = "github:ojuny-project/nix-cve";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     ojuny-cli = {
       url = "github:ojuny-project/ojuny-cli";
       inputs.nixpkgs.follows = "nixpkgs";

@@ -130,6 +130,12 @@ Docker engine configuration.
 - Its information and control ports are derived from the service registry
   rules in the copied networking code.
 
+### CVE module input
+
+- The `nix-cve` flake input and its NixOS module are imported so the CVE
+  service module can configure `services.nix-cve`.
+- The CVE page remains an optional module. The base does not enable it.
+
 ### Server helper
 
 - The password commands of `ojuny-server` used by modules that generate
