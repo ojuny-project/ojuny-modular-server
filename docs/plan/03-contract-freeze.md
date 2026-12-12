@@ -31,7 +31,7 @@ change updates this file, the owning design document and the matching gate.
 - Installed module name: `server-<name>`.
 - Page token names: `@input@`, `@repo@`, `@id@`, `@rev@`,
   `@backendVersion@`, `@factory@`, `@moduleName@`, `@name@`,
-  `@optionRoot@`, `@optionPath@`, `@instance@`.
+  `@optionRoot@`, `@optionPath@`, `@instance@`, `@instanceName@`.
 - Factory signature: `{ instance ? null, name ? null, optionPath ? null }`.
 - Option path grammar: `[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)*`.
 - Repository name grammar: `[a-z][a-z0-9_-]*`.
