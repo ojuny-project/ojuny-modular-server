@@ -195,6 +195,28 @@
                 python3 ${check-src}/check-template.py --root ${./.} --static
                 touch $out
               '';
+
+          checks.no-backup =
+            pkgs.runCommand "check-no-backup"
+              {
+                nativeBuildInputs = [ pkgs.gnugrep ];
+              }
+              ''
+                if grep -R "ojuny\.backup" ${./modules}; then
+                  echo "ojuny.backup is not allowed in the base server" >&2
+                  exit 1
+                fi
+                touch $out
+              '';
+
+          checks.page-inventory =
+            pkgs.runCommand "check-page-inventory" { } ''
+              test ! -e "${./.}/modules/03-services"
+              test ! -e "${./.}/modules/04-storage/03-databases.nix"
+              test ! -e "${./.}/modules/09-server/01-extra-daemons.nix"
+              test ! -e "${./.}/modules/02-core/04-docker.nix"
+              touch $out
+            '';
         };
     };
 }
