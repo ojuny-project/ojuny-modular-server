@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "fixture-proxy",
+  "name": "Fixture Proxy",
+  "description": "Fixture reusable proxy service for integration tests.",
+  "version": 1,
+  "backendVersion": 1,
+  "kind": "reusable",
+  "factory": "mkFixtureProxy",
+  "optionPath": "fixture.proxy",
+  "page": "modules/fixture-proxy/page.nix",
+  "dependencies": [],
+  "requiresRepositories": [],
+  "reusable": true,
+  "defaultInstance": "default"
+}

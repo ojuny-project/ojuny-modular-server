@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "fixture-web",
+  "name": "Fixture Web",
+  "description": "Fixture web service for integration tests.",
+  "version": 1,
+  "backendVersion": 1,
+  "kind": "service",
+  "factory": "mkFixtureWeb",
+  "optionPath": "fixture.web",
+  "page": "modules/fixture-web/page.nix",
+  "dependencies": [],
+  "requiresRepositories": [],
+  "reusable": false,
+  "defaultInstance": null
+}

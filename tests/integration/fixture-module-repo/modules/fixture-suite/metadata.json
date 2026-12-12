@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "fixture-suite",
+  "name": "Fixture Suite",
+  "description": "Fixture bundle of the web and API services.",
+  "version": 1,
+  "backendVersion": 1,
+  "kind": "meta",
+  "members": [
+    "fixture-web",
+    "fixture-api"
+  ],
+  "dependencies": [],
+  "requiresRepositories": []
+}
