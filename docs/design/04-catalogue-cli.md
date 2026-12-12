@@ -136,8 +136,9 @@ prints one object per member page:
 ```
 
 For a reusable module, the CLI passes the root option path to the factory as
-`@optionRoot@` and renders `@optionPath@` as `<root>.<instance>`. The GUI uses
-the rendered content for the preview tabs.
+`@optionRoot@` and renders `@optionPath@` as `<root>.<instance>`.
+`@instanceName@` renders the bare instance name for quoted strings. The GUI
+uses the rendered content for the preview tabs.
 
 ### `install`
 

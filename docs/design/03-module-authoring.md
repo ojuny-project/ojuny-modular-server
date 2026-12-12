@@ -197,7 +197,8 @@ Required tokens:
 | `@name@` | Resolved service ID. |
 | `@optionRoot@` | Root option path under `ojuny`, without the instance. |
 | `@optionPath@` | Full option path under `ojuny`, including the instance. |
-| `@instance@` | Instance name, or `null`. |
+| `@instance@` | Instance name, or `null`, for an unquoted argument. |
+| `@instanceName@` | Instance name for a quoted string, or an empty string. |
 
 The renderer escapes values for Nix strings and rejects missing tokens.
 

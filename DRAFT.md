@@ -377,7 +377,8 @@ renderer substitutes these tokens and escapes them for Nix strings:
 - `@name@`: the resolved service ID;
 - `@optionRoot@`: the root option path under `ojuny`, without the instance;
 - `@optionPath@`: the full option path under `ojuny`, including the instance;
-- `@instance@`: the instance name, or `null`.
+- `@instance@`: the instance name, or `null`, for an unquoted argument;
+- `@instanceName@`: the instance name for a quoted string, or an empty string.
 
 A rendered page imports the backend factory directly:
 
