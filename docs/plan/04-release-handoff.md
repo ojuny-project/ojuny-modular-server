@@ -7,7 +7,7 @@ complete the integration. It is a handoff aid, not a new contract.
 
 | Repository | Branch | Current commit | Purpose |
 | --- | --- | --- | --- |
-| `ojuny-modular-server` | `main` | `b7af843` | Base server, engine wiring, static checks, CLI package, nix-cve import, integration fixture and release handoff. |
+| `ojuny-modular-server` | `main` | current `main` | Base server, engine wiring, static checks, CLI package, nix-cve import, integration fixture and release handoff. |
 | `ojuny-modular-server` | `work/base-core` | `2834c8d` | Local feature branch, merged into `main`. |
 | `ojuny-modular-server` | `work/integration` | `bfd27b5` | Integration fixture, merged into `main`. |
 | `ojuny-server-modules` | `main` | `1826694` | Contract foundation, engine, manifest, CLI, reference modules, nginx DNS label and contract checks. |
@@ -30,8 +30,8 @@ The local merges are complete. Push in this order:
 1. Push `nix-settings-gui` `main` (`22e4910`) so the Cargo revision exists.
 2. Push `ojuny-server-modules` `main` (`1826694`).
 3. Push `nix-web-gui` `main` (`dabc9b5`).
-4. Push `ojuny-modular-server` `main` (`b7af843`). This creates the remote
-   `main` branch.
+4. Push `ojuny-modular-server` current `main`. This creates the remote `main`
+   branch.
 5. Generate `ojuny-modular-server/flake.lock` against the pushed module
    repository and web GUI commits.
 6. Run the full gate matrix.
