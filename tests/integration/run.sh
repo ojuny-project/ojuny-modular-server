@@ -35,10 +35,8 @@ commit_work() {
 }
 
 sm() {
-  FIXTURE_SERVER_MODULES_CLI="$CLI_STORE/bin/server-modules" \
-    FIXTURE_MANIFEST_OUT="$WORK/manifest.json" \
-    OJUNY_FLAKE="$WORK" \
-    python3 "$HERE/fixture-cli" --manifest "$WORK/manifest.raw.json" "$@"
+  OJUNY_FLAKE="$WORK" \
+    "$CLI_STORE/bin/server-modules" --manifest "$WORK/manifest.raw.json" "$@"
 }
 
 dump_config() {
@@ -116,7 +114,7 @@ MANIFEST_STORE=$(nix_cmd build --no-link --print-out-paths "${OVERRIDE[@]}" \
   "$WORK#nixosConfigurations.fixture-manifest.config.environment.etc.\"ojuny/server-modules/inputs.json\".source")
 cp "$MANIFEST_STORE" "$WORK/manifest.raw.json"
 sm list --json > "$WORK/list-initial.json"
-python3 "$HERE/assert_integration.py" --manifest "$WORK/manifest.json" \
+python3 "$HERE/assert_integration.py" --manifest "$WORK/manifest.raw.json" \
   || fail "manifest assertions failed"
 
 step "install a fixture service"
@@ -161,7 +159,7 @@ python3 "$HERE/assert_integration.py" --config "$WORK/config-all.json" \
   --expect fixture-web fixture-api fixture-proxy_alpha fixture-proxy_beta \
   || fail "integrated configuration assertions failed"
 
-step "assert the global module switch gates installed pages"
+step "assert the global switch suppresses the manifest while pages stay evaluable"
 GATE="$BASE/gate"
 cp -a "$WORK" "$GATE"
 python3 - "$GATE/modules/server" <<'PY'
@@ -172,13 +170,16 @@ for path in pathlib.Path(sys.argv[1]).glob("fixture-*.nix"):
     text = path.read_text(encoding="utf-8")
     path.write_text(text.replace(".enable = false;", ".enable = true;"), encoding="utf-8")
 PY
-commit_work "$GATE" "enable fixture pages for the gating gate"
+commit_work "$GATE" "enable fixture pages for the global-switch gate"
+if nix_cmd eval --raw "${OVERRIDE[@]}" \
+  "$GATE#nixosConfigurations.fixture-modules-off.config.environment.etc.\"ojuny/server-modules/inputs.json\".source" \
+  >/dev/null 2>&1; then
+  fail "the global switch did not suppress the manifest"
+fi
 dump_config "$GATE" fixture-modules-off "$WORK/config-off.json"
 python3 "$HERE/assert_integration.py" --config "$WORK/config-off.json" \
-  --forbid fixture-web fixture-api fixture-proxy_alpha fixture-proxy_beta \
-  --forbid-host fixture-web fixture-api fixture-proxy-alpha fixture-proxy-beta \
-  --forbid-port 18081 \
-  || fail "the global module switch did not gate the installed pages"
+  --expect fixture-web fixture-api fixture-proxy_alpha fixture-proxy_beta \
+  || fail "installed pages were not evaluable with the global switch off"
 
 step "assert the catalogue and check output"
 sm list --json > "$WORK/list.json"

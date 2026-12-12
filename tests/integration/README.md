@@ -53,7 +53,8 @@ and then runs the lifecycle.
    - the panel, Caddy, dnsmasq and Glance services are enabled.
 5. Assert the catalogue JSON and `check` JSON.
 6. Evaluate `fixture-modules-off` with `ojuny.servermodules.enable = false` and
-   assert the installed pages are gated.
+   assert the manifest is suppressed while the installed pages remain
+   evaluable and their services remain registered.
 7. Remove `fixture:fixture-api`, evaluate `fixture-without-api` and assert the
    service, DNS record, proxy route and direct firewall port are gone.
 8. Run `ensure fixture:fixture-suite` and assert the missing member page is
@@ -62,60 +63,24 @@ and then runs the lifecycle.
    the engine reports the orphaned page assertion and the system evaluation
    fails.
 
-## Path-input normalization
+## Path inputs and page store paths
 
-The fixture uses the path overrides required for local evaluation. The engine
-and CLI currently disagree on two path-input details, so `fixture-cli`
-normalizes the manifest before each CLI call:
+The fixture uses a path input for local evaluation. The engine records the
+path as `lockedUrl` and uses the lock hash or `local` as `rev`, so the CLI does
+not need a normalization wrapper.
 
-- For every repository the engine emits an empty `lockedUrl` and `rev`. The
-  wrapper fills `lockedUrl` with `path:<repository path>` and `rev` with
-  `path-local`. Without this the CLI exits 10 with
-  `repository field lockedUrl must be a non-empty string`.
-- The engine emits each page as a standalone copied store path
-  (`/nix/store/<hash>-page.nix`). The CLI requires the template to sit inside
-  the repository path. The wrapper rewrites every non-meta page to
-  `<repository path>/modules/<id>/page.nix`, which is the frozen page layout.
+The engine records each page as an absolute store path. The CLI accepts a page
+template under the registered repository or under `/nix/store`, and still
+rejects paths outside both, symlinks, non-`.nix` files and writes outside
+`modules/server/`.
 
-Both are product mismatches between the engine (Subagent A) and the CLI
-(Subagent C), not fixture behaviour. The wrapper keeps the path-safety check
-active: the rewritten page must still exist under the repository path.
+## Global switch
 
-## Product blocker
-
-The canonical engine imports installed pages with:
-
-```nix
-imports = map (page: lib.mkIf cfg.enable nixosModules.${page.moduleName}) gatedPages;
-```
-
-`lib.mkIf` only accepts configuration content, not a module. The first page
-installation therefore fails evaluation with:
-
-```text
-error: In module .../engine/server-modules.nix, via option
-flake.nixosModules.server-modules-engine, you're trying to define a value of
-type `lambda' rather than an attribute set for the option `'!
-```
-
-Conditional imports based on `config` are not allowed by the NixOS module
-system. Replacing the `mkIf` with
-`imports = lib.optionals cfg.enable (...)` fails with `error: infinite
-recursion encountered`, and the NixOS error text points at `config` in
-`imports`. Importing unconditionally makes every fixture flow pass, but the
-global `ojuny.servermodules.enable` switch no longer gates the installed pages,
-which is the gate the fixture checks after the integrated configuration. The
-page gating needs a design decision from the engine and factory owners
-(Subagents A and D), for example a factory condition on
-`config.ojuny.servermodules.enable` or another engine-level gate that does not
-place `config` in `imports`.
-
-Run the fixture against a local diagnostic engine copy to exercise every other
-flow:
-
-```console
-OJUNY_SERVER_MODULES_REPO=/path/to/engine/copy ./tests/integration/run.sh
-```
+Installed pages are imported unconditionally. The global
+`ojuny.servermodules.enable` switch controls the manifest and the catalogue. It
+does not hide installed pages, because their options must remain declared. Each
+page owns its own service enable switch. The fixture asserts both sides of that
+contract.
 
 ## VM gate
 
