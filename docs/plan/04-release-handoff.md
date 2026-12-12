@@ -7,29 +7,36 @@ complete the integration. It is a handoff aid, not a new contract.
 
 | Repository | Branch | Current commit | Purpose |
 | --- | --- | --- | --- |
-| `ojuny-modular-server` | `work/base-core` | `8292771` | Base server, engine wiring, static checks, CLI package, nix-cve import and release handoff. |
-| `ojuny-modular-server` | `work/integration` | pending | Integration fixture and gates. |
-| `ojuny-server-modules` | `work/module-contract` | `ba8b785` | Contract foundation, engine, manifest, CLI, reference modules, nginx DNS label and contract checks. |
-| `ojuny-server-modules` | `work/reference-modules` | `0aefbad` | Reference service, media and nginx modules, merged into `work/module-contract`. |
-| `nix-settings-gui` | `work/server-modules-widget` | `22e4910` | GTK `server-modules` widget. |
-| `nix-web-gui` | `work/server-modules-widget` | pending | Web `server-modules` widget. |
+| `ojuny-modular-server` | `main` | `e56d749` | Base server, engine wiring, static checks, CLI package, nix-cve import, integration fixture and release handoff. |
+| `ojuny-modular-server` | `work/base-core` | `2834c8d` | Local feature branch, merged into `main`. |
+| `ojuny-modular-server` | `work/integration` | `bfd27b5` | Integration fixture, merged into `main`. |
+| `ojuny-server-modules` | `main` | `1826694` | Contract foundation, engine, manifest, CLI, reference modules, nginx DNS label and contract checks. |
+| `ojuny-server-modules` | `work/catalogue-cli` | `9e8743c` | CLI feature branch, merged into `main`. |
+| `ojuny-server-modules` | `work/reference-modules` | `0aefbad` | Reference modules, merged into `main`. |
+| `nix-settings-gui` | `main` | `22e4910` | GTK `server-modules` widget. |
+| `nix-settings-gui` | `work/server-modules-widget` | `22e4910` | Merged into `main`. |
+| `nix-web-gui` | `main` | `dabc9b5` | Web `server-modules` widget and the GTK pin update. |
+| `nix-web-gui` | `work/server-modules-widget` | `dabc9b5` | Merged into `main`. |
 
-`work/module-contract` currently contains the merge of `work/catalogue-cli`.
-The CLI is also available on `work/catalogue-cli` in the
-`/home/den/repos/ojuny-server-modules-cli` worktree.
+The base `main` has no remote branch yet. The module repository and the GUI
+repositories have `origin/main`, but their local `main` branches are ahead and
+have not been pushed. The integration fixture passes against the local module
+repository.
 
-## Push and merge order
+## Push order
 
-1. Push and merge `nix-settings-gui` `work/server-modules-widget` into `main`.
-2. Push and merge `ojuny-server-modules` `work/module-contract` into `main`.
-3. Push and merge `ojuny-server-modules` `work/reference-modules` into `main`.
-4. Push and merge `nix-web-gui` `work/server-modules-widget` into `main` and
-   update its `nix-settings-gui` Cargo revision to the merged GTK commit.
-5. Merge `ojuny-modular-server` `work/base-core` into `main`.
-6. Merge `ojuny-modular-server` `work/integration` into `main`.
-7. Generate `ojuny-modular-server/flake.lock` against the pushed module
+The local merges are complete. Push in this order:
+
+1. Push `nix-settings-gui` `main` (`22e4910`) so the Cargo revision exists.
+2. Push `ojuny-server-modules` `main` (`1826694`).
+3. Push `nix-web-gui` `main` (`dabc9b5`).
+4. Push `ojuny-modular-server` `main` (`e56d749`). This creates the remote
+   `main` branch.
+5. Generate `ojuny-modular-server/flake.lock` against the pushed module
    repository and web GUI commits.
-8. Run the full gate matrix.
+6. Run the full gate matrix.
+
+No push has been made from this workspace.
 
 ## Local evaluation overrides
 
