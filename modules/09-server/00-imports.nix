@@ -28,7 +28,7 @@
       self.modules.nixos.system-docker-engine
       self.modules.nixos.system-cache
       self.modules.nixos.system-ojuny-server
-      self.modules.nixos.server-modules-engine
+      self.nixosModules.server-modules-engine
       self.modules.nixos.servermodules-page
     ];
   };

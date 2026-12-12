@@ -179,7 +179,7 @@ IDs, page paths, factory names, dependency references, required repositories
 and metadata. It returns the output shape above.
 
 Repository names are keyed by the declared name. A name must match
-`[a-z][a-z0-9_]*` and must be unique across all inputs. The flake input name,
+`[a-z][a-z0-9_-]*` and must be unique across all inputs. The flake input name,
 the locked URL and the declared URL are displayed beside the repository name.
 The declared URL is metadata. The locked store path is the install source. A
 mismatch between the declared URL and `flake.lock` is a warning, not a build
@@ -238,8 +238,8 @@ page assertion.
 - The option path root is prefixed too, for example `acme_media.movies`, so two
   prefixed duplicates cannot declare the same options.
 - The widget shows the resolved service ID, source repository and option path.
-- A repository name is validated as `[a-z][a-z0-9_]*`, so the prefix is safe in
-  a Nix attribute path.
+- A repository name may contain hyphens. The option-path prefix replaces
+  hyphens with underscores, so the result is safe in a Nix attribute path.
 
 Existing installed pages are authoritative. A priority or policy change never
 rewrites them. `server-modules check` reports a page whose source repository is

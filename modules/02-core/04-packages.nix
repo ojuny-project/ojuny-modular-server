@@ -7,7 +7,7 @@
   category = "02-Core";
 */
 
-{ self, ... }:
+{ self, inputs, ... }:
 
 {
   flake.modules.nixos.system-packages =
@@ -27,6 +27,8 @@
           nix
           python3
           tmux
+        ] ++ [
+          inputs.ojuny-server-modules.packages.${pkgs.stdenv.hostPlatform.system}.server-modules
         ] ++ config.ojuny.packages.extra;
       };
     };

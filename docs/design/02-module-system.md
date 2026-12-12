@@ -86,7 +86,7 @@ lib.mkRepository = {
 
 `mkRepository` validates:
 
-- the repository name matches `[a-z][a-z0-9_]*`;
+- the repository name matches `[a-z][a-z0-9_-]*`;
 - the URL is non-empty;
 - the API version is supported by the engine;
 - every module ID matches `[a-z][a-z0-9-]*`;
@@ -184,8 +184,8 @@ Service IDs must be unique in the resolved catalogue.
 - The prefix is `<repo>_<id>`.
 - The option path root is prefixed too, for example `acme_media.movies`, so two
   prefixed duplicates cannot declare the same options.
-- The repository name is already `[a-z][a-z0-9_]*`, so the result is safe in a
-  Nix attribute path.
+- The repository name may contain hyphens. The option-path prefix replaces
+  hyphens with underscores, so the result is safe in a Nix attribute path.
 - The widget shows the resolved service ID, source repository and option path.
 - A reusable instance becomes `<repo>_<id>_<instance>`.
 

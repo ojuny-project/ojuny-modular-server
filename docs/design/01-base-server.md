@@ -323,7 +323,7 @@ The engine provides the option, gate, manifest and CLI. The base provides:
 
 - the `ojuny-server-modules` flake input;
 - the engine import in the flake;
-- `self.modules.nixos.server-modules-engine` in `host-imports`;
+- `self.nixosModules.server-modules-engine` in `host-imports`;
 - `modules/server/00-page.nix`, the thin settings page;
 - `modules/server/`, the install target;
 - the `server-modules` CLI in `environment.systemPackages`.
