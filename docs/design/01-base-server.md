@@ -344,8 +344,9 @@ ojuny.servermodules = {
 };
 ```
 
-The engine gates every installed `server-*` page module on
-`ojuny.servermodules.enable`. The page itself is always present so the user can
+The engine imports every installed `server-*` page module. The global switch
+controls the manifest and the catalogue. Each page owns its own enable switch,
+which controls the service. The page itself is always present so the user can
 turn the switch on and off.
 
 ## Exclusions

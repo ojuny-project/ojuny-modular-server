@@ -6,7 +6,7 @@ The module system lets one server install service pages from one or more
 server-modules repositories without copying backend code into the server flake.
 The canonical engine in `ojuny-server-modules` discovers the repositories,
 validates their contracts, resolves duplicate services, produces a manifest
-and gates the installed pages.
+and imports the installed pages.
 
 ## Actors
 
@@ -28,7 +28,8 @@ exposes a flake-parts module named `serverModulesEngine`. The module:
 - validates repository and module contracts;
 - resolves duplicate service IDs;
 - generates `/etc/ojuny/server-modules/inputs.json`;
-- gates installed `server-*` page modules on the global switch;
+- imports installed `server-*` page modules and gates the manifest on the
+  global switch;
 - provides the `server-modules` package and app.
 
 The engine is imported once. Additional module repositories do not carry a
@@ -383,9 +384,10 @@ the flake and rebuilds. The widget displays the declared URL, the locked URL
 and the locked revision.
 
 The page and backend evaluate with full configuration privileges. The preview
-never executes module code. The CLI rejects path traversal, absolute page
-paths, symlinks, invalid IDs and writes outside `modules/server/`. The CLI
-never writes a backend into the base.
+never executes module code. The CLI accepts absolute page store paths from the
+locked manifest and rejects path traversal, symlinks, non-`.nix` pages, invalid
+IDs and writes outside `modules/server/`. The CLI never writes a backend into
+the base.
 
 ## Limits
 

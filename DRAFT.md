@@ -129,7 +129,7 @@ It exposes:
 - `lib.mkRepository`, the helper that builds a valid repository output;
 - `lib.mk<Service>`, the backend factories;
 - `serverModulesEngine`, the flake-parts module that discovers repositories,
-  gates installed pages and generates the manifest;
+  imports installed pages and generates the manifest;
 - `packages.server-modules` and `apps.server-modules`, the CLI;
 - `templates/service`, `templates/reusable` and `templates/meta`;
 - the authoritative module documentation.
@@ -650,8 +650,9 @@ executes module code. The install confirmation shows:
 - the exact files to be written;
 - whether an existing page will be overwritten.
 
-The CLI rejects path traversal, absolute page paths, symlinks, invalid IDs and
-writes outside `modules/server/`. It never writes a backend into the base.
+The CLI accepts absolute page store paths from the locked manifest and rejects
+path traversal, symlinks, non-`.nix` pages, invalid IDs and writes outside
+`modules/server/`. It never writes a backend into the base.
 
 ## Orphaned pages
 

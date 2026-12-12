@@ -67,7 +67,7 @@ Owner: B.
 | 2.6 Add the Docker engine | 2.1 | System-mode Docker backend, no page, no container editor | Docker daemon starts; no Docker page exists |
 | 2.7 Copy storage and cache discovery | 2.1 | Mounts, shares and cache pages and backends | Evaluation; mounts and shares are disabled by default; cache starts when enabled |
 | 2.8 Implement the service registry | 2.1 | `ojuny.services` backend and derived DNS, proxy, firewall, dashboard and health wiring | Registry eval tests and integration fixture |
-| 2.9 Import the engine and create the page | 1.1, 1.8, 2.1 | Engine import, `host-imports` entry, `modules/server/00-page.nix`; the CLI package entry is added when Subagent C hands it off | Page appears in the panel; global switch gates installed pages |
+| 2.9 Import the engine and create the page | 1.1, 1.8, 2.1 | Engine import, `host-imports` entry, `modules/server/00-page.nix`; the CLI package entry is added when Subagent C hands it off | Page appears in the panel; global switch controls the manifest and catalogue |
 | 2.10 Remove backup and extra-daemons scope | 2.1 to 2.9 | No `ojuny.backup`, no backup page, no extra-daemons page | Gate rejects `ojuny.backup`; page inventory matches the design |
 | 2.11 Write base integration documentation | 2.1 to 2.10 | `docs/install.md`, `docs/network.md`, `docs/services.md`, `docs/module-integration.md`, `docs/security.md`, `docs/recovery.md` | Documentation matches defaults and lifecycle |
 

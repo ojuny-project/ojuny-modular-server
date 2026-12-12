@@ -188,7 +188,8 @@ Do not edit `ojuny-server-modules`, `nix-settings-gui` or `nix-web-gui`.
 - The Docker page is absent.
 - No `ojuny.backup` reference exists.
 - The page appears after a session reload.
-- The global switch gates installed pages.
+- The global switch controls the manifest and catalogue. Installed pages remain
+  imported, and each page owns its service enable switch.
 
 ### Handoff
 

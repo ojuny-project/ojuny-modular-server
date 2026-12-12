@@ -103,7 +103,8 @@ required when it protects a shared contract or a user-visible lifecycle rule.
 - It rejects an unsupported API version.
 - It rejects an unsupported base contract version.
 - It rejects a module without a page or factory.
-- It rejects a page path outside the repository.
+- It accepts a store page path and rejects a page path outside both the
+  repository and `/nix/store`.
 - It rejects a cross-repository dependency with a missing repository.
 - It accepts two repositories with distinct names.
 - It rejects two repositories with the same declared name.

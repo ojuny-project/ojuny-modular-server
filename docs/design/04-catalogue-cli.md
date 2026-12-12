@@ -300,14 +300,17 @@ a fix is available.
 
 ## Path safety
 
-The CLI resolves the page path under the source input and writes only under
-`modules/server/` in the target flake.
+The CLI accepts a page template that is under its registered repository or under
+`/nix/store`. The manifest normally records an absolute store path. The CLI
+writes only under `modules/server/` in the target flake.
 
 It rejects:
 
-- absolute page paths;
+- a page path that is neither under the registered repository nor under
+  `/nix/store`;
 - paths containing `..`;
 - symlinks in the source or target path;
+- non-`.nix` page files;
 - a target outside `modules/server/`;
 - a file name that does not match the resolved service ID;
 - a page header that names a different repository or input.
