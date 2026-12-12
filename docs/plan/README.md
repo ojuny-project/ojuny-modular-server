@@ -10,6 +10,7 @@ workstreams that can run in parallel after the shared contracts are frozen.
 | `01-implementation-plan.md` | Phases, tasks, dependencies, owners and gates. |
 | `02-subagent-briefs.md` | Copy-ready briefs for each subagent. |
 | `03-contract-freeze.md` | Frozen shared contracts and frozen values. |
+| `04-release-handoff.md` | Branches, push order, lock generation and local overrides. |
 
 ## Subagent model
 
