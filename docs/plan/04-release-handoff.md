@@ -7,9 +7,9 @@ complete the integration. It is a handoff aid, not a new contract.
 
 | Repository | Branch | Current commit | Purpose |
 | --- | --- | --- | --- |
-| `ojuny-modular-server` | `work/base-core` | `8109523` | Base server, engine wiring, static checks, CLI package and nix-cve import. |
+| `ojuny-modular-server` | `work/base-core` | `a7dddf9` | Base server, engine wiring, static checks, CLI package, nix-cve import and release handoff. |
 | `ojuny-modular-server` | `work/integration` | pending | Integration fixture and gates. |
-| `ojuny-server-modules` | `work/module-contract` | `d31f7c5` | Contract foundation, engine, manifest, CLI, reference modules and contract checks. |
+| `ojuny-server-modules` | `work/module-contract` | `78ade62` | Contract foundation, engine, manifest, CLI, reference modules, nginx DNS label and contract checks. |
 | `ojuny-server-modules` | `work/reference-modules` | `0aefbad` | Reference service, media and nginx modules, merged into `work/module-contract`. |
 | `nix-settings-gui` | `work/server-modules-widget` | `22e4910` | GTK `server-modules` widget. |
 | `nix-web-gui` | `work/server-modules-widget` | pending | Web `server-modules` widget. |
