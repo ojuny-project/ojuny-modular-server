@@ -15,8 +15,8 @@ complete the integration. It is a handoff aid, not a new contract.
 | `ojuny-server-modules` | `work/reference-modules` | `0aefbad` | Reference modules, merged into `main`. |
 | `nix-settings-gui` | `main` | `22e4910` | GTK `server-modules` widget. |
 | `nix-settings-gui` | `work/server-modules-widget` | `22e4910` | Merged into `main`. |
-| `nix-web-gui` | `main` | `dabc9b5` | Web `server-modules` widget and the GTK pin update. |
-| `nix-web-gui` | `work/server-modules-widget` | `dabc9b5` | Merged into `main`. |
+| `nix-web-gui` | `main` | `4b6e8db` | Web `server-modules` widget, the GTK pin update and the corrected Cargo output hash. |
+| `nix-web-gui` | `work/server-modules-widget` | `4b6e8db` | Merged into `main`. |
 
 The base `main` has no remote branch yet. The module repository and the GUI
 repositories have `origin/main`, but their local `main` branches are ahead and
@@ -30,7 +30,7 @@ The local merges are complete. Push in this order:
 1. `nix-settings-gui` `main` is already on `origin` at `22e4910`; the Cargo
    revision is available.
 2. Push `ojuny-server-modules` `main` (`1826694`).
-3. Push `nix-web-gui` `main` (`dabc9b5`).
+3. Push `nix-web-gui` `main` (`4b6e8db`).
 4. Push `ojuny-modular-server` current `main`. This creates the remote `main`
    branch.
 5. Generate `ojuny-modular-server/flake.lock` against the pushed module
