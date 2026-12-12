@@ -229,6 +229,12 @@
                 grep -q "ojuny.servermodules" ${./modules/server/00-page.nix}
                 touch $out
               '';
+
+          checks.server-modules-cli =
+            pkgs.runCommand "check-server-modules-cli" { } ''
+              test -x ${inputs.ojuny-server-modules.packages.${pkgs.stdenv.hostPlatform.system}.server-modules}/bin/server-modules
+              touch $out
+            '';
         };
     };
 }
