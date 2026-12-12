@@ -217,6 +217,18 @@
               test ! -e "${./.}/modules/02-core/04-docker.nix"
               touch $out
             '';
+
+          checks.engine-wiring =
+            pkgs.runCommand "check-engine-wiring"
+              {
+                nativeBuildInputs = [ pkgs.gnugrep ];
+              }
+              ''
+                grep -q "server-modules-engine" ${./modules/09-server/00-imports.nix}
+                grep -q "servermodules-page" ${./modules/09-server/00-imports.nix}
+                grep -q "ojuny.servermodules" ${./modules/server/00-page.nix}
+                touch $out
+              '';
         };
     };
 }
