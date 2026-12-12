@@ -27,7 +27,8 @@ repository.
 
 The local merges are complete. Push in this order:
 
-1. Push `nix-settings-gui` `main` (`22e4910`) so the Cargo revision exists.
+1. `nix-settings-gui` `main` is already on `origin` at `22e4910`; the Cargo
+   revision is available.
 2. Push `ojuny-server-modules` `main` (`1826694`).
 3. Push `nix-web-gui` `main` (`dabc9b5`).
 4. Push `ojuny-modular-server` current `main`. This creates the remote `main`
