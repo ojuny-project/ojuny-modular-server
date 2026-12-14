@@ -23,6 +23,17 @@ Fork or clone the repository, then prepare the host:
 nix run .#setup
 ```
 
+Setup asks for the Git URL of your fork, prints the branches of that fork and
+asks `Branch of your fork [repository default]: `. Press Enter to clone the
+repository default branch, or enter one of the listed branches. Free text is
+accepted when the branch list is unavailable. Pass `--branch` or set
+`OJUNY_BRANCH` to skip the prompt:
+
+```console
+nix run .#setup -- --branch my-branch
+OJUNY_BRANCH=my-branch nix run .#setup
+```
+
 The preparation apps write the user, host, hardware, bootloader and import
 modules. The running system projects the flake path to
 `/etc/ojuny/flake-path`, sets `OJUNY_REPO_PATH` and `OJUNY_FLAKE`, and installs
